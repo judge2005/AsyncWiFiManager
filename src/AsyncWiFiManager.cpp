@@ -263,7 +263,14 @@ int AsyncWiFiManagerParameter::getValueLength() {
 const char* AsyncWiFiManagerParameter::getCustomHTML() {
 	return _customHTML;
 }
-
+void AsyncWiFiManagerParameter::setValue(const char *defaultValue) {
+	for (int i = 0; i <= _length; i++) {
+		_value[i] = 0;
+	}
+	if (defaultValue != NULL) {
+		strncpy(_value, defaultValue, length);
+	}
+}
 #ifdef USE_EADNS
 AsyncWiFiManager::AsyncWiFiManager(AsyncWebServer *server, AsyncDNSServer *dns) : server(server), dnsServer(dns) {
 #ifdef ESP32
