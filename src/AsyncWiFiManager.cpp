@@ -268,7 +268,7 @@ void AsyncWiFiManagerParameter::setValue(const char *defaultValue) {
 		_value[i] = 0;
 	}
 	if (defaultValue != NULL) {
-		strncpy(_value, defaultValue, length);
+		strncpy(_value, defaultValue, _length);
 	}
 }
 #ifdef USE_EADNS
